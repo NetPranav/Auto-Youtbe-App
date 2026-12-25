@@ -1,7 +1,14 @@
+import os
+from pathlib import Path
+
+_env = Path(__file__).with_name('.env')
+for _line in _env.read_text(encoding='utf-8').splitlines() if _env.exists() else []:
+    if _line.startswith('NVIDIA_NIM_API_KEY='):
+        os.environ.setdefault('NVIDIA_NIM_API_KEY', _line.split('=', 1)[1].strip())
 import requests
 
 headers = {
-    "Authorization": "Bearer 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",
+    "Authorization": f"Bearer {os.environ.get('NVIDIA_NIM_API_KEY', '')}",
     "Content-Type": "application/json"
 }
 
